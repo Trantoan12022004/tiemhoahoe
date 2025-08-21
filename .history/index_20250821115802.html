@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoa Tươi Xinh - Cửa hàng hoa chuyên nghiệp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .flower-gradient { background: linear-gradient(135deg, #ffeef8 0%, #fff5f5 50%, #fef7ff 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .cart-badge { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    </style>
+</head>
+<body class="flower-gradient min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <div class="text-3xl">🌸</div>
+                    <h1 class="text-2xl font-bold text-pink-600">Hoa Tươi Xinh</h1>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-pink-600 font-medium transition-colors">Trang chủ</a>
+                    <a href="#products" class="text-gray-700 hover:text-pink-600 font-medium transition-colors">Sản phẩm</a>
+                    <a href="#about" class="text-gray-700 hover:text-pink-600 font-medium transition-colors">Về chúng tôi</a>
+                    <a href="#contact" class="text-gray-700 hover:text-pink-600 font-medium transition-colors">Liên hệ</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="relative p-2 text-gray-700 hover:text-pink-600 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m0 0h9m-9 0h9"></path>
+                        </svg>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-pink-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center cart-badge">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-5xl font-bold text-gray-800 mb-6">Hoa Tươi Đẹp Nhất</h2>
+                <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">Mang vẻ đẹp thiên nhiên đến không gian của bạn với những bó hoa tươi được chọn lọc kỹ càng</p>
+                <button onclick="scrollToProducts()" class="bg-pink-500 hover:bg-pink-600 text-white px-8 py-4 rounded-full text-lg font-semibold transition-colors shadow-lg">
+                    Khám phá ngay
+                </button>
+            </div>
+            
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="text-4xl mb-4">🚚</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Giao hàng nhanh</h3>
+                    <p class="text-gray-600">Giao hàng trong 2 giờ tại TP.HCM</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-4">🌹</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Hoa tươi 100%</h3>
+                    <p class="text-gray-600">Cam kết hoa tươi, chất lượng cao</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-4">💝</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Thiết kế độc đáo</h3>
+                    <p class="text-gray-600">Bó hoa được thiết kế theo yêu cầu</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Sản phẩm nổi bật</h2>
+                <p class="text-gray-600 text-lg">Những bó hoa đẹp nhất dành cho bạn</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-64 bg-gradient-to-br from-pink-100 to-rose-100 flex items-center justify-center">
+                        <div class="text-8xl">🌹</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Bó hoa hồng đỏ</h3>
+                        <p class="text-gray-600 mb-4">12 bông hoa hồng đỏ tươi, biểu tượng của tình yêu</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-pink-600">450.000đ</span>
+                            <button onclick="addToCart('Bó hoa hồng đỏ', 450000)" class="bg-pink-500 hover:bg-pink-600 text-white px-6 py-2 rounded-full transition-colors">
+                                Thêm vào giỏ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-64 bg-gradient-to-br from-yellow-100 to-orange-100 flex items-center justify-center">
+                        <div class="text-8xl">🌻</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Bó hoa hướng dương</h3>
+                        <p class="text-gray-600 mb-4">10 bông hướng dương tươi, mang lại năng lượng tích cực</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-pink-600">320.000đ</span>
+                            <button onclick="addToCart('Bó hoa hướng dương', 320000)" class="bg-pink-500 hover:bg-pink-600 text-white px-6 py-2 rounded-full transition-colors">
+                                Thêm vào giỏ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-64 bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center">
+                        <div class="text-8xl">🌷</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Bó hoa tulip</h3>
+                        <p class="text-gray-600 mb-4">15 bông tulip nhiều màu, thanh lịch và tinh tế</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-pink-600">380.000đ</span>
+                            <button onclick="addToCart('Bó hoa tulip', 380000)" class="bg-pink-500 hover:bg-pink-600 text-white px-6 py-2 rounded-full transition-colors">
+                                Thêm vào giỏ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-64 bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center">
+                        <div class="text-8xl">💐</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Bó hoa hỗn hợp</h3>
+                        <p class="text-gray-600 mb-4">Kết hợp nhiều loại hoa tươi, đầy màu sắc</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-pink-600">520.000đ</span>
+                            <button onclick="addToCart('Bó hoa hỗn hợp', 520000)" class="bg-pink-500 hover:bg-pink-600 text-white px-6 py-2 rounded-full transition-colors">
+                                Thêm vào giỏ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-64 bg-gradient-to-br from-green-100 to-teal-100 flex items-center justify-center">
+                        <div class="text-8xl">🌺</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Bó hoa nhiệt đới</h3>
+                        <p class="text-gray-600 mb-4">Hoa nhiệt đới độc đáo, mang phong cách hiện đại</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-pink-600">680.000đ</span>
+                            <button onclick="addToCart('Bó hoa nhiệt đới', 680000)" class="bg-pink-500 hover:bg-pink-600 text-white px-6 py-2 rounded-full transition-colors">
+                                Thêm vào giỏ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-64 bg-gradient-to-br from-red-100 to-pink-100 flex items-center justify-center">
+                        <div class="text-8xl">🎁</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Hộp hoa cao cấp</h3>
+                        <p class="text-gray-600 mb-4">Hộp hoa sang trọng, phù hợp làm quà tặng</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-pink-600">850.000đ</span>
+                            <button onclick="addToCart('Hộp hoa cao cấp', 850000)" class="bg-pink-500 hover:bg-pink-600 text-white px-6 py-2 rounded-full transition-colors">
+                                Thêm vào giỏ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 flower-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold text-gray-800 mb-6">Về Hoa Tươi Xinh</h2>
+                    <p class="text-gray-600 text-lg mb-6">
+                        Với hơn 10 năm kinh nghiệm trong ngành hoa tươi, chúng tôi cam kết mang đến những bó hoa đẹp nhất, 
+                        tươi nhất cho khách hàng. Mỗi bông hoa đều được chọn lọc kỹ càng và sắp xếp bởi những nghệ nhân có tay nghề cao.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="text-2xl">✅</div>
+                            <span class="text-gray-700">Hoa tươi nhập khẩu từ Đà Lạt</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="text-2xl">✅</div>
+                            <span class="text-gray-700">Thiết kế theo yêu cầu riêng</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="text-2xl">✅</div>
+                            <span class="text-gray-700">Giao hàng 24/7 toàn thành phố</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="text-9xl mb-4">🏪</div>
+                    <p class="text-gray-600">Cửa hàng của chúng tôi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Liên hệ với chúng tôi</h2>
+                <p class="text-gray-600 text-lg">Chúng tôi luôn sẵn sàng hỗ trợ bạn</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <div class="flex items-start space-x-4">
+                        <div class="text-3xl">📍</div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Địa chỉ</h3>
+                            <p class="text-gray-600">123 Đường Nguyễn Huệ, Quận 1, TP.HCM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="text-3xl">📞</div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Điện thoại</h3>
+                            <p class="text-gray-600">0901 234 567</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="text-3xl">✉️</div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Email</h3>
+                            <p class="text-gray-600">info@hoatuoixinh.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="text-3xl">🕒</div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Giờ mở cửa</h3>
+                            <p class="text-gray-600">Thứ 2 - Chủ nhật: 7:00 - 22:00</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-2xl">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">Gửi tin nhắn</h3>
+                    <form class="space-y-4" onsubmit="handleContactForm(event)">
+                        <div>
+                            <input type="text" placeholder="Họ và tên" required 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <input type="email" placeholder="Email" required 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <input type="tel" placeholder="Số điện thoại" required 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <textarea placeholder="Tin nhắn của bạn" rows="4" required 
+                                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-pink-500 hover:bg-pink-600 text-white py-3 rounded-lg font-semibold transition-colors">
+                            Gửi tin nhắn
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="text-2xl">🌸</div>
+                        <h3 class="text-xl font-bold">Hoa Tươi Xinh</h3>
+                    </div>
+                    <p class="text-gray-400">Mang vẻ đẹp thiên nhiên đến không gian của bạn</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Sản phẩm</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Hoa hồng</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Hoa tulip</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Hoa hướng dương</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Hoa hỗn hợp</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Dịch vụ</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Giao hàng nhanh</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Thiết kế theo yêu cầu</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Tư vấn miễn phí</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Bảo hành chất lượng</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Theo dõi chúng tôi</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-2xl hover:text-pink-400 transition-colors">📘</a>
+                        <a href="#" class="text-2xl hover:text-pink-400 transition-colors">📷</a>
+                        <a href="#" class="text-2xl hover:text-pink-400 transition-colors">🐦</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Hoa Tươi Xinh. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Giỏ hàng</h3>
+                <button onclick="closeCart()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div id="cart-items" class="space-y-4 mb-6">
+                <!-- Cart items will be inserted here -->
+            </div>
+            
+            <div class="border-t pt-4">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-lg font-semibold">Tổng cộng:</span>
+                    <span id="cart-total" class="text-2xl font-bold text-pink-600">0đ</span>
+                </div>
+                <button onclick="checkout()" class="w-full bg-pink-500 hover:bg-pink-600 text-white py-3 rounded-lg font-semibold transition-colors">
+                    Đặt hàng ngay
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        let cartTotal = 0;
+
+        function scrollToProducts() {
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            
+            updateCartDisplay();
+            showCartNotification(name);
+        }
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cart-count');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            cartTotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            const cartItems = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center">Giỏ hàng trống</p>';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                            <h4 class="font-medium">${item.name}</h4>
+                            <p class="text-sm text-gray-600">${item.price.toLocaleString()}đ x ${item.quantity}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="changeQuantity('${item.name}', -1)" class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center hover:bg-gray-300">-</button>
+                            <span class="w-8 text-center">${item.quantity}</span>
+                            <button onclick="changeQuantity('${item.name}', 1)" class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center hover:bg-gray-300">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            cartTotalElement.textContent = cartTotal.toLocaleString() + 'đ';
+        }
+
+        function changeQuantity(name, change) {
+            const item = cart.find(item => item.name === name);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(cartItem => cartItem.name !== name);
+                }
+                updateCartDisplay();
+            }
+        }
+
+        function showCartNotification(productName) {
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300';
+            notification.textContent = `Đã thêm "${productName}" vào giỏ hàng!`;
+            document.body.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Hide notification
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        function openCart() {
+            document.getElementById('cart-modal').classList.remove('hidden');
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Giỏ hàng trống!');
+                return;
+            }
+            
+            const orderSummary = cart.map(item => 
+                `${item.name} x${item.quantity} = ${(item.price * item.quantity).toLocaleString()}đ`
+            ).join('\n');
+            
+            alert(`Cảm ơn bạn đã đặt hàng!\n\nĐơn hàng của bạn:\n${orderSummary}\n\nTổng cộng: ${cartTotal.toLocaleString()}đ\n\nChúng tôi sẽ liên hệ với bạn sớm nhất!`);
+            
+            // Reset cart
+            cart = [];
+            updateCartDisplay();
+            closeCart();
+        }
+
+        function handleContactForm(event) {
+            event.preventDefault();
+            alert('Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi trong vòng 24 giờ.');
+            event.target.reset();
+        }
+
+        // Add click event to cart icon
+        document.querySelector('button[class*="relative p-2"]').addEventListener('click', openCart);
+
+        // Close modal when clicking outside
+        document.getElementById('cart-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCart();
+            }
+        });
+
+        // Initialize cart display
+        updateCartDisplay();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97278c69c7dbcb79',t:'MTc1NTc1MjIzNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
